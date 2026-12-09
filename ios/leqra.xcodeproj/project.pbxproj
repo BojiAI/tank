@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00000000000000000000006E /* GameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* GameApp.swift */; };
+		00000000000000000000006F /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* GameSession.swift */; };
+		88800000000000000000006F /* PlatformAccounts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88800000000000000000000B /* PlatformAccounts.swift */; };
+		000000000000000000000070 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C /* ContentView.swift */; };
+		000000000000000000000071 /* NativeGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000D /* NativeGameView.swift */; };
+		000000000000000000000072 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* GameScene.swift */; };
+		000000000000000000000073 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000F /* Assets.xcassets */; };
+		000000000000000000000074 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000010 /* PrivacyInfo.xcprivacy */; };
+		00000000000000000000007F /* GameAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001F /* GameAudio.swift */; };
+		300000000000000000000002 /* leqraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 10000000000000000000000B /* leqraCore */; };
+		400000000000000000000009 /* GameUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000008 /* GameUITests.swift */; };
+		500000000000000000000011 /* WebStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000001 /* WebStyle.swift */; };
+		500000000000000000000012 /* ReadyRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000002 /* ReadyRoomView.swift */; };
+		B00B00000000000000000013 /* BojiLounge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00B00000000000000000003 /* BojiLounge.swift */; };
+		500000000000000000000013 /* GameChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000003 /* GameChrome.swift */; };
+		500000000000000000000014 /* GameDialogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000004 /* GameDialogs.swift */; };
+		600000000000000000000002 /* FrameProfiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000001 /* FrameProfiler.swift */; };
+		900000000000000000000002 /* PublicInfinitySessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000001 /* PublicInfinitySessionStore.swift */; };
+		A00000000000000000000003 /* MacCatalystUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002 /* MacCatalystUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		40000000000000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 100000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 100000000000000000000001;
+			remoteInfo = leqra;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00000000000000000000000A /* GameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameApp.swift; sourceTree = "<group>"; };
+		00000000000000000000000B /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
+		88800000000000000000000B /* PlatformAccounts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformAccounts.swift; sourceTree = "<group>"; };
+		00000000000000000000000C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		00000000000000000000000D /* NativeGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeGameView.swift; sourceTree = "<group>"; };
+		00000000000000000000000E /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		00000000000000000000000F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		00000000000000000000001F /* GameAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameAudio.swift; sourceTree = "<group>"; };
+		100000000000000000000009 /* leqra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = leqra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		400000000000000000000003 /* leqraUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = leqraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		400000000000000000000008 /* GameUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameUITests.swift; sourceTree = "<group>"; };
+		500000000000000000000001 /* WebStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebStyle.swift; sourceTree = "<group>"; };
+		500000000000000000000002 /* ReadyRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadyRoomView.swift; sourceTree = "<group>"; };
+		B00B00000000000000000003 /* BojiLounge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BojiLounge.swift; sourceTree = "<group>"; };
+		500000000000000000000003 /* GameChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameChrome.swift; sourceTree = "<group>"; };
+		500000000000000000000004 /* GameDialogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDialogs.swift; sourceTree = "<group>"; };
+		600000000000000000000001 /* FrameProfiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProfiler.swift; sourceTree = "<group>"; };
+		900000000000000000000001 /* PublicInfinitySessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicInfinitySessionStore.swift; sourceTree = "<group>"; };
+		A00000000000000000000001 /* leqra-mac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "leqra-mac.entitlements"; sourceTree = "<group>"; };
+		A00000000000000000000002 /* MacCatalystUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCatalystUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		100000000000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000002 /* leqraCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		100000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000001 /* leqra */,
+				400000000000000000000002 /* leqraUITests */,
+				100000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		100000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000009 /* leqra.app */,
+				400000000000000000000003 /* leqraUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		300000000000000000000001 /* leqra */ = {
+			isa = PBXGroup;
+			children = (
+				500000000000000000000004 /* GameDialogs.swift */,
+				500000000000000000000003 /* GameChrome.swift */,
+				500000000000000000000002 /* ReadyRoomView.swift */,
+				B00B00000000000000000003 /* BojiLounge.swift */,
+				500000000000000000000001 /* WebStyle.swift */,
+				00000000000000000000001F /* GameAudio.swift */,
+				600000000000000000000001 /* FrameProfiler.swift */,
+				900000000000000000000001 /* PublicInfinitySessionStore.swift */,
+				A00000000000000000000001 /* leqra-mac.entitlements */,
+				00000000000000000000000A /* GameApp.swift */,
+				00000000000000000000000B /* GameSession.swift */,
+				88800000000000000000000B /* PlatformAccounts.swift */,
+				00000000000000000000000C /* ContentView.swift */,
+				00000000000000000000000D /* NativeGameView.swift */,
+				00000000000000000000000E /* GameScene.swift */,
+				00000000000000000000000F /* Assets.xcassets */,
+				000000000000000000000010 /* PrivacyInfo.xcprivacy */,
+			);
+			path = leqra;
+			sourceTree = "<group>";
+		};
+		400000000000000000000002 /* leqraUITests */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000008 /* GameUITests.swift */,
+				A00000000000000000000002 /* MacCatalystUITests.swift */,
+			);
+			path = leqraUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		100000000000000000000001 /* leqra */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 100000000000000000000005 /* Build configuration list for PBXNativeTarget "leqra" */;
+			buildPhases = (
+				700000000000000000000001 /* Generate Version */,
+				100000000000000000000006 /* Sources */,
+				100000000000000000000007 /* Frameworks */,
+				100000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = leqra;
+			packageProductDependencies = (
+				10000000000000000000000B /* leqraCore */,
+			);
+			productName = leqra;
+			productReference = 100000000000000000000009 /* leqra.app */;
+			productType = "com.apple.product-type.application";
+		};
+		400000000000000000000001 /* leqraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 400000000000000000000004 /* Build configuration list for PBXNativeTarget "leqraUITests" */;
+			buildPhases = (
+				400000000000000000000005 /* Sources */,
+				400000000000000000000006 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				400000000000000000000007 /* PBXTargetDependency */,
+			);
+			name = leqraUITests;
+			productName = leqraUITests;
+			productReference = 400000000000000000000003 /* leqraUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		100000000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					100000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 100000000000000000000002 /* Build configuration list for PBXProject "Leqra" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 100000000000000000000003;
+			packageReferences = (
+				10000000000000000000000A /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = 100000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				100000000000000000000001 /* leqra */,
+				400000000000000000000001 /* leqraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		100000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000073 /* Assets.xcassets in Resources */,
+				000000000000000000000074 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		700000000000000000000001 /* Generate Version */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../src/main.go",
+				"$(SRCROOT)/../scripts/version.sh",
+				"$(SRCROOT)/../scripts/ios-version.sh",
+				"$(SRCROOT)/leqra/Info.plist",
+			);
+			name = "Generate Version";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/leqra-Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/../scripts/ios-version.sh\" --plist \"${SRCROOT}/leqra/Info.plist\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		100000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				500000000000000000000014 /* GameDialogs.swift in Sources */,
+				500000000000000000000013 /* GameChrome.swift in Sources */,
+				500000000000000000000012 /* ReadyRoomView.swift in Sources */,
+				B00B00000000000000000013 /* BojiLounge.swift in Sources */,
+				500000000000000000000011 /* WebStyle.swift in Sources */,
+				00000000000000000000007F /* GameAudio.swift in Sources */,
+				600000000000000000000002 /* FrameProfiler.swift in Sources */,
+				900000000000000000000002 /* PublicInfinitySessionStore.swift in Sources */,
+				00000000000000000000006E /* GameApp.swift in Sources */,
+				00000000000000000000006F /* GameSession.swift in Sources */,
+				88800000000000000000006F /* PlatformAccounts.swift in Sources */,
+				000000000000000000000070 /* ContentView.swift in Sources */,
+				000000000000000000000071 /* NativeGameView.swift in Sources */,
+				000000000000000000000072 /* GameScene.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				400000000000000000000009 /* GameUITests.swift in Sources */,
+				A00000000000000000000003 /* MacCatalystUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		400000000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 100000000000000000000001 /* leqra */;
+			targetProxy = 40000000000000000000000C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		200000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		200000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		200000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "leqra/leqra-mac.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = 7WUF7WB9JD;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/leqra-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.leqra;
+				PRODUCT_NAME = leqra;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = 6;
+			};
+			name = Debug;
+		};
+		200000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "leqra/leqra-mac.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = 7WUF7WB9JD;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/leqra-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.leqra;
+				PRODUCT_NAME = leqra;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = 6;
+			};
+			name = Release;
+		};
+		40000000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = 7WUF7WB9JD;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = MacCatalystUITests.swift;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = GameUITests.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leqra.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = 6;
+				TEST_TARGET_NAME = leqra;
+			};
+			name = Debug;
+		};
+		40000000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = 7WUF7WB9JD;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = MacCatalystUITests.swift;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = GameUITests.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leqra.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = 6;
+				TEST_TARGET_NAME = leqra;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		100000000000000000000002 /* Build configuration list for PBXProject "Leqra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				200000000000000000000001 /* Debug */,
+				200000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		100000000000000000000005 /* Build configuration list for PBXNativeTarget "leqra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				200000000000000000000003 /* Debug */,
+				200000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		400000000000000000000004 /* Build configuration list for PBXNativeTarget "leqraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40000000000000000000000A /* Debug */,
+				40000000000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		10000000000000000000000A /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		10000000000000000000000B /* leqraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10000000000000000000000A /* XCLocalSwiftPackageReference "." */;
+			productName = leqraCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 100000000000000000000000 /* Project object */;
+}

@@ -1,0 +1,223 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fmt:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false # gofmt does not populate a Go build cache.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: ./ci/fmt.sh
+
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: |
+            go.mod
+            go.sum
+            ci/lint.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: ./ci/lint.sh
+
+  server:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: |
+            go.mod
+            go.sum
+            ci/server.sh
+      - run: ./ci/server.sh
+
+  web:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: ./ci/web.sh
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: python3 -m unittest discover -s agents -p test_identity.py
+      - run: python3 -m unittest discover -s agents -p test_setup.py
+      - name: Install uv for the packaged MCP test
+        run: |
+          python3 -m venv "$RUNNER_TEMP/boji-uv"
+          "$RUNNER_TEMP/boji-uv/bin/python" -m pip install uv==0.12.17
+          echo "$RUNNER_TEMP/boji-uv/bin" >> "$GITHUB_PATH"
+      - run: ./ci/with-native-fixture.sh uv run --script src/tests/agent_onboarding_mcp.py
+      - run: ./ci/with-native-fixture.sh uv run --script src/tests/hosted_guest_mcp.py
+      - run: ./ci/with-native-fixture.sh uv run --script src/tests/remote_agent_mcp.py
+      - run: npx playwright install --with-deps chromium
+      - run: ./ci/with-native-fixture.sh node src/tests/boji_lobby_browser.cjs
+      - run: ./ci/with-native-fixture.sh node src/tests/elimination_training_browser.cjs
+      - run: LEQRA_NATIVE_FIXTURE_SCRIPT_LIBRARY=1 ./ci/with-native-fixture.sh node src/tests/script_library_browser.cjs
+      - run: ./ci/with-native-fixture.sh node src/tests/round_records_browser.cjs
+      - run: ./ci/with-native-fixture.sh node src/tests/account_deletion_browser.cjs
+      - run: ./ci/with-native-fixture.sh node src/tests/agent_onboarding_browser.cjs
+      - run: ./ci/with-native-fixture.sh node src/tests/guest_invite_browser.cjs
+      - run: node src/tests/host_login_browser.cjs
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: ./ci/ios-cache-key.sh
+        id: ios-cache
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ${{ runner.temp }}/leqra-ios-inputs.json
+            ${{ runner.temp }}/leqra-swift
+            ${{ runner.temp }}/leqra-ios/Build
+            ${{ runner.temp }}/leqra-ios/ModuleCache.noindex
+            ${{ runner.temp }}/leqra-ios/SDKStatCaches.noindex
+            ${{ runner.temp }}/leqra-ios/SDKExplicitPrecompiledModules
+            ${{ runner.temp }}/leqra-ios/CompilationCache.noindex
+            ${{ runner.temp }}/leqra-ios/SourcePackages
+          key: ios-${{ runner.os }}-${{ runner.arch }}-${{ steps.ios-cache.outputs.toolchain }}-${{ hashFiles('ios/**', 'ci/ios.sh', 'ci/ios-cache.swift', 'scripts/ios-version.sh', 'scripts/version.sh', 'src/main.go') }}
+          restore-keys: |
+            ios-${{ runner.os }}-${{ runner.arch }}-${{ steps.ios-cache.outputs.toolchain }}-
+      - run: ./ci/ios.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-test-results
+          retention-days: 7
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/leqra-ios-tests.xcresult
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - run: ./ci/ios-cache-key.sh
+        id: macos-cache
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ${{ runner.temp }}/leqra-macos-inputs.json
+            ${{ runner.temp }}/leqra-macos-swift
+            ${{ runner.temp }}/leqra-macos/Build
+            ${{ runner.temp }}/leqra-macos/ModuleCache.noindex
+            ${{ runner.temp }}/leqra-macos/SDKStatCaches.noindex
+            ${{ runner.temp }}/leqra-macos/SDKExplicitPrecompiledModules
+            ${{ runner.temp }}/leqra-macos/CompilationCache.noindex
+            ${{ runner.temp }}/leqra-macos/SourcePackages
+          key: macos-${{ runner.os }}-${{ runner.arch }}-${{ steps.macos-cache.outputs.toolchain }}-${{ hashFiles('ios/**', 'ci/macos.sh', 'ci/ios-cache.swift', 'scripts/ios-version.sh', 'scripts/version.sh', 'src/main.go') }}
+          restore-keys: |
+            macos-${{ runner.os }}-${{ runner.arch }}-${{ steps.macos-cache.outputs.toolchain }}-
+      - run: ./ci/macos.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: macos-build-results
+          retention-days: 7
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/leqra-macos-tests.xcresult
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          add-job-summary: never
+      - uses: actions/cache@v6
+        with:
+          path: |
+            android/.gradle
+            android/app/build
+            android/core/build
+            !android/.gradle/**/*.lock
+            !android/**/build/reports/**
+            !android/**/build/test-results/**
+            !android/**/build/outputs/androidTest-results/**
+          key: android-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties') }}-${{ github.sha }}
+          restore-keys: |
+            android-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties') }}-
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.ANDROID_HOME }}/system-images/android-35/default/x86_64
+          key: android-image-${{ runner.os }}-${{ runner.arch }}-35-default-x86_64
+      - run: ./ci/android.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: ./ci/android-smoke.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-test-results
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            android/**/build/reports/
+            android/**/build/test-results/
+            android/**/build/outputs/androidTest-results/

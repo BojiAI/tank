@@ -1,0 +1,16 @@
+[
+  { "zoom": 0.05, "infinity": false, "fontScale": 1, "size": 18 },
+  { "zoom": 0.5, "infinity": false, "fontScale": 1, "size": 18 },
+  { "zoom": 1, "infinity": false, "fontScale": 1, "size": 18 },
+  { "zoom": 1.2, "infinity": false, "fontScale": 1, "size": 21.6 },
+  { "zoom": 2, "infinity": false, "fontScale": 1, "size": 26 },
+  { "zoom": 0.05, "infinity": true, "fontScale": 1, "size": 18 },
+  { "zoom": 0.7, "infinity": true, "fontScale": 1, "size": 18 },
+  { "zoom": 1, "infinity": true, "fontScale": 1, "size": 19 },
+  { "zoom": 1.2, "infinity": true, "fontScale": 1, "size": 22.8 },
+  { "zoom": 2, "infinity": true, "fontScale": 1, "size": 26 },
+  { "zoom": 2, "infinity": true, "fontScale": 1.25, "size": 26 },
+  { "zoom": 0.7, "infinity": false, "fontScale": 1.5, "size": 27 },
+  { "zoom": 1, "infinity": true, "fontScale": 1.5, "size": 27 },
+  { "zoom": 2, "infinity": true, "fontScale": 1.5, "size": 27 }
+]

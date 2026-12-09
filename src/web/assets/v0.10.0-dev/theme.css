@@ -1,0 +1,35 @@
+/* BOJI paper and ink. */
+:root {
+  color-scheme: light;
+  --page: #f6f5ef;
+  --surface: #fbfaf5;
+  --surface-sunken: #efeee7;
+  --surface-raised: #fffefa;
+  --surface-hover: #e6e6dc;
+  --border: #c8c9bd;
+  --border-strong: #979b8e;
+  --text-main: #22251f;
+  --text-soft: #42483f;
+  --text-muted: #555c51;
+  --text-subtle: #606659;
+  --accent: #e9512c;
+  --accent-ink: #a83419;
+  --on-accent: #20140c;
+  --accent-edge: #c34828;
+  --accent-shade: #aa371c;
+  --accent-wash: #f9e2d5;
+  --accent-wash-hover: #f2d2bf;
+  --danger: #aa3229;
+  --danger-edge: #c84b3d;
+  --on-danger: #fff;
+  --warning: #885d0b;
+  --warning-wash: #f3e9ce;
+  --warning-wash-hover: #e8dcba;
+  --info: #225d81;
+  --violet: #784e97;
+  --buff-ink: #277058;
+  --missile-ink: #a03279;
+  --shadow-rgb: 37 37 27;
+  --detail-rgb: 32 34 30;
+  --overlay-rgb: 64 66 56;
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_verification_sent">验证码已发送，10 分钟内有效。</string>
+    <string name="agent_nickname_saved">Agent 昵称已保存。</string>
+</resources>

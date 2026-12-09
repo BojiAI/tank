@@ -1,0 +1,178 @@
+[
+  {
+    "name": "wave-5-full-kit",
+    "wave": 5,
+    "pickupRate": "superfast",
+    "weapons": ["shield", "speed", "homing", "cannon", "laser"],
+    "shieldCharges": 1,
+    "speedStacks": 0,
+    "weapon": "homing",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "wave-10-full-kit",
+    "wave": 10,
+    "pickupRate": "normal",
+    "weapons": ["shield", "speed", "homing", "cannon", "laser"],
+    "shieldCharges": 2,
+    "speedStacks": 1,
+    "weapon": "cannon",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "wave-15-full-kit",
+    "wave": 15,
+    "pickupRate": "slow",
+    "weapons": ["shield", "speed", "homing", "cannon", "laser"],
+    "shieldCharges": 3,
+    "speedStacks": 1,
+    "weapon": "laser",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "wave-20-rotation",
+    "wave": 20,
+    "pickupRate": "fast",
+    "weapons": ["shield", "speed", "homing", "cannon", "laser"],
+    "shieldCharges": 3,
+    "speedStacks": 1,
+    "weapon": "homing",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "skip-homing",
+    "wave": 5,
+    "pickupRate": "normal",
+    "weapons": ["cannon", "laser"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "cannon",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "skip-cannon",
+    "wave": 10,
+    "pickupRate": "normal",
+    "weapons": ["homing", "laser"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "laser",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "wrap-after-laser",
+    "wave": 15,
+    "pickupRate": "normal",
+    "weapons": ["homing", "cannon"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "homing",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "only-laser",
+    "wave": 5,
+    "pickupRate": "normal",
+    "weapons": ["laser"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "laser",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "only-homing",
+    "wave": 10,
+    "pickupRate": "normal",
+    "weapons": ["homing"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "homing",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "only-cannon",
+    "wave": 15,
+    "pickupRate": "normal",
+    "weapons": ["cannon"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "cannon",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "only-shield",
+    "wave": 5,
+    "pickupRate": "normal",
+    "weapons": ["shield"],
+    "shieldCharges": 1,
+    "speedStacks": 0,
+    "weapon": "",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "only-speed",
+    "wave": 5,
+    "pickupRate": "normal",
+    "weapons": ["speed"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "support-only",
+    "wave": 10,
+    "pickupRate": "normal",
+    "weapons": ["shield", "speed"],
+    "shieldCharges": 2,
+    "speedStacks": 1,
+    "weapon": "",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  },
+  {
+    "name": "other-weapons-only",
+    "wave": 5,
+    "pickupRate": "normal",
+    "weapons": ["rapid", "scatter", "grenade", "ghost"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "no-pickups",
+    "wave": 5,
+    "pickupRate": "off",
+    "weapons": ["shield", "speed", "homing", "cannon", "laser"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "",
+    "difficulty": "normal",
+    "bossName": "普通首领"
+  },
+  {
+    "name": "no-pickups-rotation",
+    "wave": 15,
+    "pickupRate": "off",
+    "weapons": ["shield", "speed", "laser"],
+    "shieldCharges": 0,
+    "speedStacks": 0,
+    "weapon": "",
+    "difficulty": "hard",
+    "bossName": "凶猛首领"
+  }
+]

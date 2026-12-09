@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "BOJI",
+  "short_name": "BOJI",
+  "lang": "zh-CN",
+  "description": "支持本地、离线与联机对战的快节奏坦克迷宫竞技场。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "leqra",
+  "private": true,
+  "scripts": {
+    "fmt": "./ci/fmt.sh",
+    "lint": "./ci/lint.sh",
+    "test": "node --test src/tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "express": "^5.3.0",
+    "playwright": "^1.65.1",
+    "prettier": "3.10.1",
+    "uuid": "^14.0.3"
+  }
+}

@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BOJI" />
+    <meta name="leqra-version" content="v0.10.0-dev" />
+    <meta
+      name="description"
+      content="BOJI 是一款支持手机、离线和联机对战的坦克迷宫游戏。利用墙壁反弹炮弹，躲开敌人的攻击，坚持到最后。" />
+    <title>BOJI 坦克竞技场</title>
+    <meta name="color-scheme" content="light" />
+    <script src="assets/v0.10.0-dev/theme.js"></script>
+    <link rel="stylesheet" href="assets/v0.10.0-dev/theme.css" />
+    <link rel="stylesheet" href="assets/v0.10.0-dev/style.css" />
+    <link rel="stylesheet" href="assets/v0.10.0-dev/boji.css" />
+    <link rel="manifest" href="assets/v0.10.0-dev/manifest.webmanifest" />
+    <link rel="icon" href="assets/v0.10.0-dev/favicon-256.png" type="image/png" sizes="256x256" />
+    <link rel="icon" href="assets/v0.10.0-dev/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/v0.10.0-dev/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="assets/v0.10.0-dev/apple-touch-icon-512.png" sizes="512x512" />
+  </head>
+  <body class="boji-home">
+    <main id="bojiHome" class="boji-shell" aria-label="BOJI 游戏大厅">
+      <header class="boji-nav">
+        <a class="boji-wordmark" href="#lobby" aria-label="BOJI 游戏大厅"
+          ><img class="boji-mark" src="assets/v0.10.0-dev/brand-mark.svg" width="48" height="48" alt="" />BOJI</a
+        >
+        <nav aria-label="主导航">
+          <a href="#lobby" data-boji-nav="rooms" aria-current="page">游戏大厅</a>
+          <a href="#training" id="bojiTraining" data-boji-nav="training">训练场</a>
+          <a href="#rounds" data-boji-nav="rounds">排行榜</a>
+          <button type="button" id="bojiGuide">操作指南</button>
+          <a href="#scripts" id="lobbyScriptLibrary" data-boji-nav="scripts" hidden>脚本库</a>
+          <button type="button" id="bojiAgentPrep" title="复制 Agent 赛前准备指令">Agent 准备</button>
+        </nav>
+        <button class="boji-account" id="bojiAccount" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20v-2a7 7 0 0 1 14 0v2" /></svg
+          ><span>登录账号</span>
+        </button>
+      </header>
+      <div id="bojiLanding">
+        <section class="boji-hero" aria-label="游戏简介">
+          <svg
+            class="boji-hero-maze"
+            aria-hidden="true"
+            viewBox="0 0 1040 360"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <!-- Fixed layout exported from the game's maze generator. -->
+            <defs>
+              <path id="bojiMazeUpper" pathLength="100" d="M340 100V160H280V140" />
+              <path id="bojiMazeLower" pathLength="100" d="M680 180H740V220H700V240H680V220H660" />
+              <path id="bojiMazeMiddle" pathLength="100" d="M480 120V160H540V120" />
+              <g id="bojiMazeWalls">
+                <use href="#bojiMazeUpper" />
+                <use href="#bojiMazeLower" />
+                <use href="#bojiMazeMiddle" />
+                <path d="M0 0H1040V200H1000V180H980V160M0 0V80H40M180 0V20M280 0V20H300M580 0V20M680 0V20M720 0V40M880 0V40H900V20M940 0V20" />
+                <path d="M1000 0V40M40 20H80M100 20H140M100 20V40H60M120 20V40M160 20V40H140M160 40H200M200 20H220M240 20V60" />
+                <path d="M340 20H360M340 20V40M380 20H400M380 20V40H360V60H320M380 40H420M420 20H440M460 20H480V40H500V60H520V140H500M520 20H560M520 20V40H600V60H660V20H640" />
+                <path d="M600 20H620V40H640M660 40H700M740 20V40M780 20H860V60H880V80H940V40H920V20M780 20V80H800M900 40V60M960 20H980M960 20V40H940M960 40V60" />
+                <path d="M1020 20V100H1000V120H960V80H980V60H1000V80M80 40V80H120V100M180 40V60H200V100M220 40V80M260 40H320M260 40V100H240V80M360 60V80M440 40H460M600 60V100H560V80" />
+                <path d="M660 60H680M760 40V80M800 40V60M820 40V80M840 40V80H860M0 80V180H40M20 60H40M80 80V120H60M100 60H160V80H180" />
+                <path d="M160 80V100M280 60H300V100H280M380 60H460M480 60V80H500V120M560 60H580V80M700 60V100M720 60V80M840 80V100H880M940 80V100H920V140H900V120" />
+                <path d="M60 80V100H40M140 80V120M240 100H220M240 100V140H260V180H240M300 100V120H260M340 80V100H320M340 100H380V80H460M540 80V100M600 100V120H580" />
+                <path d="M620 80H660M80 120V160H60V200M100 100V120H120M180 100V120H160V160M180 120V140H200M300 120V140H320V120M400 100V120H360V140H440V160M420 100H480M460 100V120H440" />
+                <path d="M460 120V140M620 100V120M640 100H680M720 100H760M820 100V120H800V140H780M820 120H840M960 120H940M40 120V140H20M40 140H60" />
+                <path d="M40 140V160M200 120H220M640 120H740M720 120V140M760 120H780M860 120H880M860 120V140H840M900 140H880V160M920 140H940" />
+                <path d="M1020 120V140H960V160H940V200H960V220M1020 140V180M100 140H140V160M100 140V180H80V200M220 140V160H200M220 160H240M220 160V180H200M340 160V180H360V200H320M480 160V180" />
+                <path d="M560 140H620V160M640 140V180M660 140V160H680M680 140H700V160H740M740 140H760M820 140V160H800V180H780M820 160V180M0 180V320H40M120 160V200" />
+                <path d="M180 160V200H160M260 180H280V200M300 160V180H320M300 180V220H260V200M360 160H380V200M460 160V180M580 160H600M580 160V180M760 160H780" />
+                <path d="M760 160V240H720V260H740M840 160V180H880M900 160V180M920 160V200H900M980 180V240H940V260M140 180H160M140 180V220H120M400 180H420M400 180V240H460V220H480" />
+                <path d="M440 180V200H480M440 200V220H420V200M500 180V220M520 180V240H560M540 180V200M600 180H620M660 180V200M700 180V200M1040 200V240H1000V220" />
+                <path d="M100 200V220H80M100 220V240M140 220H160V260M200 200H220M200 200V220H220M200 220V260H220V320H260V340H200V320H180M240 200V220M560 200H600M620 200H640" />
+                <path d="M620 200V240H600M780 200H880V220M800 200V220M840 200V240M1020 200V220M20 220H40M180 220V240M320 220V280H280V260M340 220H380V300" />
+                <path d="M540 220H600M580 220V240M620 240H640V220M900 220H940M900 220V240H860M1040 240V300H1020V320M20 240H60M20 240V300M80 240V280H100V320" />
+                <path d="M120 240H140M120 240V260H100M220 240H260V260M240 240V300M280 240H300V260M660 240V260H640M660 260H700M780 240H820V280H800M920 240V280" />
+                <path d="M40 260H60M40 260V300H60V340M140 260V280H120M140 280V300M180 260V280H200V300H180M320 280H340V260M360 260V280M400 260H540M560 260H600" />
+                <path d="M620 260V280H540M620 280H660V300H680V280H700M780 260V300H760M820 280H880M820 280V300M840 260H900V300M960 260H980M960 260V280M160 280V320" />
+                <path d="M420 280H460M480 280V300H500M500 280H520V300H540M740 280H760M860 280V300M980 280H1020M1000 280V340H980V360H0V320M1040 300V360H980M80 300V340H100" />
+                <path d="M260 300H280V320H320V300H360V320M280 320V360M400 300H460M400 300V320M560 300H580M620 300H640V320H660M720 300H740M800 300V320H760M800 320H840" />
+                <path d="M920 300V320H940M940 300H980V320H960M380 320V340M420 320H480M440 320V340M500 320H540M520 320V340M580 320H620M580 320V340" />
+                <path d="M680 320H720M860 320H880V360M900 320V340H920M1000 340H1020M20 360V340M120 340H140V360M180 360V340M300 360V340M340 340H360" />
+                <path d="M400 340H420M480 340H500M540 340H560M600 360V340M660 340H680M700 360V340M760 360V340H840M940 340H960" />
+              </g>
+              <mask id="bojiMazeWaveMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1040" height="360">
+                <use href="#bojiMazeWalls" fill="none" stroke="#fff" stroke-width="3" />
+              </mask>
+            </defs>
+            <use class="boji-maze-walls" href="#bojiMazeWalls" />
+            <g class="boji-maze-lights">
+              <use href="#bojiMazeUpper" />
+              <use href="#bojiMazeLower" />
+              <use href="#bojiMazeMiddle" />
+            </g>
+            <g class="boji-maze-wave-glow">
+              <g mask="url(#bojiMazeWaveMask)">
+                <g transform="translate(390 128)"><circle class="boji-maze-wave" r="136" /></g>
+                <g transform="translate(651 232)"><circle class="boji-maze-wave" r="136" /></g>
+                <g transform="translate(515 305)"><circle class="boji-maze-wave" r="136" /></g>
+              </g>
+            </g>
+          </svg>
+          <div class="boji-hero-copy">
+            <p>在迷宫中驾驶坦克，利用墙壁反弹炮弹，击败对手。</p>
+            <div class="boji-hero-actions">
+              <button type="button" class="boji-primary" id="bojiPlay" data-boji-publish>
+                创建房间 <span aria-hidden="true">+</span>
+              </button>
+              <a
+                href="#guest"
+                class="boji-primary"
+                id="bojiGuestPlay"
+                title="使用房主的邀请链接或口令加入房间"
+                hidden>
+                游客入房 <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" id="bojiJoinCode" class="boji-secondary">
+                加入房间 <span aria-hidden="true">#</span>
+              </button>
+              <a id="bojiLocalPlay" href="#arena" class="boji-primary" hidden>
+                本地游玩 <span aria-hidden="true">▶</span>
+              </a>
+            </div>
+          </div>
+          <div class="boji-hero-art" aria-hidden="true">
+            <div class="boji-hero-tank-scene">
+              <img
+                class="boji-hero-tank"
+                src="assets/v0.10.0-dev/boji-hero-tank.webp"
+                width="1000"
+                height="667"
+                alt=""
+                fetchpriority="high" />
+            </div>
+          </div>
+          <a class="boji-room-scroll" href="#rooms">
+            浏览公开房间 <span aria-hidden="true"></span>
+          </a>
+        </section>
+        <div id="rooms" class="boji-content">
+          <section id="bojiRooms" class="boji-rooms" aria-labelledby="bojiRoomsTitle">
+            <div class="boji-section-heading">
+              <h2 id="bojiRoomsTitle">公开房间</h2>
+              <button
+                type="button"
+                class="boji-icon-button"
+                data-boji-refresh="rooms"
+                aria-label="刷新房间列表"
+                title="刷新房间列表">
+                ↻
+              </button>
+            </div>
+            <div id="bojiRoomList" class="boji-room-list" aria-live="polite">
+              <p class="boji-list-empty">正在读取公开房间…</p>
+            </div>
+            <p id="bojiRoomNotice" role="status"></p>
+          </section>
+        </div>
+      </div>
+      <section id="bojiStandings" class="boji-standings" aria-labelledby="bojiStandingsTitle" hidden>
+        <header class="boji-board-heading">
+          <div class="boji-board-title">
+            <h1 id="bojiStandingsTitle">全服排行榜</h1>
+            <p id="bojiRankingRule">按累计胜回合数排名。</p>
+          </div>
+          <div class="boji-board-art" aria-hidden="true">
+            <img src="assets/v0.10.0-dev/boji-hero-tank.webp" width="1000" height="667" alt="" />
+          </div>
+        </header>
+        <div class="boji-filters">
+          <label>玩法
+            <select id="bojiRoundMode">
+              <option value="all">所有模式</option>
+              <option value="elimination">淘汰赛</option>
+              <option value="ctf">夺旗</option>
+              <option value="koth">据点争夺</option>
+              <option value="survival">生存</option>
+              <option value="infinity">无限战场</option>
+            </select>
+          </label>
+          <label>来源
+            <select id="bojiRoundSource">
+              <option value="online">联机裁定</option>
+              <option value="all">全部战绩</option>
+              <option value="local">本地上报</option>
+            </select>
+          </label>
+          <label>参赛者
+            <select id="bojiRoundKind">
+              <option value="all">全部身份</option>
+              <option value="human">真人</option>
+              <option value="agent">Agent</option>
+              <option value="script">游客脚本</option>
+            </select>
+          </label>
+          <button type="button" class="boji-icon-button" data-boji-refresh="rounds" aria-label="刷新回合排行榜">↻</button>
+        </div>
+        <button id="bojiRoundAll" type="button" class="boji-small-button" hidden>查看完整排行榜</button>
+        <div id="bojiRoundFocus" class="boji-rank-focus" role="group" aria-label="定位排名" hidden>
+          <button type="button" data-rank-focus="all" aria-pressed="true">全部名次</button>
+          <button type="button" data-rank-focus="human" aria-pressed="false">我的名次</button>
+          <button type="button" data-rank-focus="agent" aria-pressed="false">我的 Agent</button>
+        </div>
+        <p id="bojiRoundStatus" class="boji-score-sr" role="status"></p>
+        <div id="bojiRoundList" class="boji-round-list"></div>
+        <button id="bojiRoundMore" class="boji-small-button" type="button" hidden>加载更多</button>
+        <details class="boji-count-note">
+          <summary>排名与统计规则</summary>
+          <p>
+            真人、绑定 Agent
+            和游客脚本分别计分。游客脚本按脚本库中的参赛昵称展示，重复使用同一归档版本会累积战绩。
+          </p>
+          <p>胜回合数相同时，平回合较多者优先，其次是负回合较少者。胜率以胜回合数除以总回合数，包含平局。</p>
+          <p>淘汰赛按回合，夺旗和据点争夺按单局，生存按波次，无限战场有目标时按单局，无目标时按每次击毁对抗计数。本地上报的战绩在联网后同步。</p>
+          <p>击毁指击毁敌方坦克，自毁计入阵亡。战斗统计从该功能启用后累计，早期回合只计胜负平。</p>
+        </details>
+      </section>
+      <section id="bojiTrainingPage" aria-labelledby="bojiTrainingTitle" hidden>
+        <section class="training-intro" aria-labelledby="bojiTrainingTitle">
+          <div>
+            <h1 id="bojiTrainingTitle">训练场</h1>
+            <p>用自己的脚本挑战内置陪练。每次练习打 8 张地图、16 回合，每张地图交换出生点。训练不计入排行榜。</p>
+          </div>
+          <img src="assets/v0.10.0-dev/boji-hero-tank.webp" width="1000" height="667" alt="" />
+        </section>
+        <form id="trainingForm">
+          <div class="panel-head">
+            <label for="source" class="source-label">CEL 策略源码</label>
+            <a href="/agent/strategy-guide" target="_blank" rel="noopener">接口手册</a>
+          </div>
+          <textarea id="source" data-max-bytes="%SCRIPT_LIMIT%" rows="7" required spellcheck="false" autocapitalize="off"></textarea>
+          <div class="settings">
+            <label>陪练难度
+              <select id="opponent">
+                <option value="dumb">轻松</option>
+                <option value="easy">简单</option>
+                <option value="normal" selected>普通</option>
+                <option value="hard">凶猛</option>
+              </select>
+            </label>
+            <label>地图编号（可选）
+              <input id="seed" type="number" min="1" max="2147483646" step="1" inputmode="numeric" placeholder="留空随机抽图" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary" id="run" disabled>开始训练</button>
+            <button type="button" id="copyPrompt">复制 Agent 训练指令</button>
+            <span id="copyNotice" role="status"></span>
+          </div>
+          <textarea id="manualPrompt" rows="4" readonly aria-label="Agent 训练指令" hidden></textarea>
+          <p id="notice" role="status"></p>
+        </form>
+        <section class="report" id="report" aria-labelledby="reportTitle" hidden>
+          <div class="report-head">
+            <div>
+              <h2 id="reportTitle" tabindex="-1">训练结果</h2>
+              <p class="report-meta" id="summary"></p>
+            </div>
+            <button type="button" id="reuseSeed">复用这组地图</button>
+          </div>
+          <div class="report-table">
+            <table aria-label="脚本逐回合训练战绩">
+              <thead><tr><th scope="col">地图</th><th scope="col">出生点</th><th scope="col">结果</th><th scope="col">用时</th><th scope="col">击杀</th><th scope="col">阵亡</th><th scope="col">自毁</th></tr></thead>
+              <tbody id="rounds"></tbody>
+            </table>
+          </div>
+          <ul class="failures" id="failures" hidden></ul>
+        </section>
+        <noscript>启用 JavaScript 后可提交训练，也可让 Agent 连接本服的 /mcp，调用 train_elimination_strategy。</noscript>
+      </section>
+      <section id="scriptLibraryPage" class="script-library-page" aria-labelledby="scriptLibraryHeading" hidden>
+        <header class="script-library-heading">
+          <h1 id="scriptLibraryHeading" tabindex="-1">游客脚本库</h1>
+          <button type="button" class="boji-small-button" id="libraryBack" hidden>返回大厅</button>
+        </header>
+        <div class="script-library-table">
+          <table aria-labelledby="scriptLibraryHeading">
+            <thead>
+              <tr><th scope="col">参赛昵称</th><th scope="col">状态</th><th scope="col">归档时间</th><th scope="col">Model</th><th scope="col">Harness</th><th scope="col">CEL Elo</th><th scope="col">CEL 段位</th></tr>
+            </thead>
+            <tbody id="libraryScripts"></tbody>
+          </table>
+          <p id="libraryListStatus" role="status"></p>
+        </div>
+        <footer class="script-library-pagination">
+          <button type="button" class="boji-small-button" id="libraryPrev">上一页</button>
+          <span id="libraryPageNumber"></span>
+          <button type="button" class="boji-small-button" id="libraryNext">下一页</button>
+        </footer>
+      </section>
+    </main>
+    <div class="app">
+      <header class="header" id="gameHeader">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="assets/v0.10.0-dev/brand-mark.svg" width="48" height="48" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">BOJI</div>
+            <div class="brand-sub">坦克竞技场</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="bojiBack" class="boji-small-button" type="button">返回大厅</button>
+          <button
+            type="button"
+            class="boji-small-button room-visibility"
+            role="switch"
+            aria-label="公开房间"
+            aria-checked="false"
+            data-boji-visibility
+            hidden>
+            <span class="room-visibility-state" aria-hidden="true">私密</span>
+            <span class="room-visibility-track" aria-hidden="true"></span>
+          </button>
+          <button id="waitingAgentsBtn" class="spectators-button" type="button" aria-haspopup="dialog" aria-controls="waitingAgentsDialog" hidden>下场备战</button>
+          <button id="roomSettingsBtn" class="boji-small-button" type="button" aria-haspopup="dialog" aria-controls="roomSettings" hidden>房间设置</button>
+          <button class="room-badge" id="roomBtn" type="button" hidden title="联机房间和连接状态">
+            房间
+          </button>
+          <button
+            class="icon-btn"
+            id="soundBtn"
+            type="button"
+            aria-label="静音"
+            title="声音 (M)"
+            aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <path class="sound-wave" d="M15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14" />
+              <path class="sound-off-line" d="m16 9 5 6m0-6-5 6" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="进入全屏" title="全屏 (F)">
+            <svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg>
+          </button>
+          <button
+            class="icon-btn sidebar-details-toggle"
+            id="sidebarDetailsBtn"
+            type="button"
+            aria-label="排行榜"
+            title="排行榜"
+            aria-controls="sidebarDialog"
+            aria-haspopup="dialog"
+            aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h16M6 16v-4m6 4V5m6 11V9" />
+            </svg>
+          </button>
+          <button class="icon-btn room-guide-toggle" id="roomGuideBtn" type="button"
+            aria-label="游戏指南" title="游戏指南" aria-controls="sidebarDialog"
+            aria-haspopup="dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6v14m0-14c-2.5-2.5-6-3-9-2v14c3-1 6.5-.5 9 2 2.5-2.5 6-3 9-2V4c-3-1-6.5-.5-9 2Z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="roomControlsBtn"
+            type="button"
+            aria-label="操作设置"
+            title="操作设置"
+            aria-haspopup="dialog"
+            aria-controls="controlsDialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h7m3 0h8M3 12h12m3 0h3M3 19h3m3 0h12M10 2v6m5 1v6M6 16v6" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="pauseBtn"
+            type="button"
+            hidden
+            aria-label="暂停游戏"
+            title="暂停 (P/Esc)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3" /></svg>
+          </button>
+          <button class="icon-btn" id="matchHeaderToggle" type="button"
+            aria-label="收起对战顶栏" title="收起对战顶栏" aria-expanded="true"
+            aria-controls="gameHeader infiniteStatusbar infiniteLoadouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14m-12 9 5-5 5 5" /></svg>
+          </button>
+        </div>
+      </header>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">快速对战</div>
+          <h1>用反弹炮弹攻其不备</h1>
+        </div>
+        <div class="hero-tag">反弹、闪避，坚持到最后</div>
+      </section>
+      <main class="main-grid">
+        <section class="arena-shell" aria-label="坦克战场">
+          <div class="arena-bar infinite-statusbar infinity-preview-header" id="infinityPreviewBar" hidden>
+            <div class="arena-title">
+              <span class="status-dot"></span>
+              <h2 id="infinityPreviewTitle">公开无限战场</h2>
+              <span
+                class="infinite-online-count"
+                id="infinityPreviewOnlineCount"
+                title="公开战场中的玩家坦克"
+                hidden></span>
+            </div>
+            <div class="bar-right" id="infinityPreviewRight">
+              <div class="infinite-personal-scores" id="infinityPreviewScores"></div>
+              <button
+                class="infinite-scoreboard-toggle"
+                id="infinityPreviewScoreboardBtn"
+                type="button"
+                aria-controls="infinityPreviewScoreboard"
+                aria-expanded="false">
+                排行榜
+              </button>
+            </div>
+            <details
+              class="infinite-leaderboard infinity-preview-scoreboard"
+              id="infinityPreviewScoreboard"
+              hidden>
+              <summary id="infinityPreviewScoreboardTitle">排行榜</summary>
+              <ol id="infinityPreviewLeaders"></ol>
+              <p id="infinityPreviewScoreboardNote">每击毁一辆坦克得 1 分，每被击毁扣 1 分</p>
+            </details>
+          </div>
+          <div class="arena-bar" id="arenaStatusBar" hidden>
+            <div class="arena-title" id="arenaStatusLabel" hidden>
+              <span class="status-dot"></span><span id="arenaStatus"></span>
+            </div>
+          </div>
+          <div class="arena-stage">
+            <div class="arena-wrap" id="arenaWrap">
+              <canvas id="arena" tabindex="0" aria-label="坦克迷宫游戏。按键见操作设置，触控按钮在战场下方。"
+                >浏览器需要支持 HTML Canvas 才能运行游戏。</canvas
+              >
+              <div class="arena-round-readout" aria-label="回合和计时">
+                <span class="round-chip" id="roundLabel">第 01 回合</span>
+                <span class="clock" id="clock">01:15</span>
+              </div>
+              <div class="mobile-scores" id="miniScores" aria-label="比分"></div>
+              <div class="arena-score-column" id="arenaScoresLeft" aria-label="比分"></div>
+              <div class="arena-score-column" id="arenaScoresRight" aria-label="比分续列"></div>
+              <div class="toast" id="toast" role="status" hidden></div>
+              <div class="death-notices" role="status">
+                <span class="toast death-notice" id="deathNotice1" hidden></span>
+                <span class="toast death-notice" id="deathNotice2" hidden></span>
+              </div>
+              <div class="announcer" id="announcer" hidden>
+                <span class="announce-top" id="announceTop"></span><strong id="announceMain"></strong
+                ><span class="announce-sub" id="announceSub"></span>
+              </div>
+            </div>
+            <div class="underbar" hidden>
+              <div class="local-loadouts" id="localLoadouts">
+                <section class="pilot-loadout" id="pilotLoadout1" aria-label="坦克弹药">
+                  <div class="loadout-identity">
+                    <span class="loadout-name" id="loadoutName1">游戏昵称 (P1)</span>
+                  </div>
+                  <div class="ammo-container">
+                    <span class="micro-label">弹药</span>
+                    <div class="ammo-readout">
+                      <div class="ammo-dots" id="ammoDots"></div>
+                      <span
+                        class="firing-budget"
+                        id="machineBudget1"
+                        role="progressbar"
+                        aria-label="机枪剩余开火时间"
+                        aria-valuemin="0"
+                        aria-valuemax="3"
+                        aria-valuenow="3"
+                        hidden
+                        ><span class="firing-budget-label">剩余火力</span
+                        ><strong id="machineBudgetTime1">3.0 / 3 秒</strong
+                        ><span class="firing-budget-track" aria-hidden="true"></span
+                      ></span>
+                    </div>
+                    <div class="loadout">
+                      <span class="weapon" id="weaponLabel">普通炮弹</span
+                      ><span class="buff-label" id="buffLabel" hidden></span>
+                    </div>
+                  </div>
+                </section>
+                <section class="pilot-loadout" id="pilotLoadout2" aria-label="副驾驶坦克弹药" hidden>
+                  <div class="loadout-identity">
+                    <span class="loadout-name" id="loadoutName2">副驾驶 (P2)</span>
+                  </div>
+                  <div class="ammo-container">
+                    <span class="micro-label">弹药</span>
+                    <div class="ammo-readout">
+                      <div class="ammo-dots" id="ammoDots2"></div>
+                      <span
+                        class="firing-budget"
+                        id="machineBudget2"
+                        role="progressbar"
+                        aria-label="机枪剩余开火时间"
+                        aria-valuemin="0"
+                        aria-valuemax="3"
+                        aria-valuenow="3"
+                        hidden
+                        ><span class="firing-budget-label">剩余火力</span
+                        ><strong id="machineBudgetTime2">3.0 / 3 秒</strong
+                        ><span class="firing-budget-track" aria-hidden="true"></span
+                      ></span>
+                    </div>
+                    <div class="loadout">
+                      <span class="weapon" id="weaponLabel2">普通炮弹</span
+                      ><span class="buff-label" id="buffLabel2" hidden></span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <span class="bar-hint" id="barHint">利用墙壁反弹，让炮弹拐弯。</span
+              ><span class="micro-label" id="bestInline"></span>
+            </div>
+            <div class="touch-controls" id="touchControls" aria-label="触控操作">
+              <div class="stick-zone" id="stickZone" role="group" aria-label="拖动摇杆移动">
+                <div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div></div>
+              </div>
+              <div class="fire-zone">
+                <button class="fire-button" id="fireBtn" type="button" aria-label="按住开火">
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="8" />
+                    <path d="M16 3v7m0 12v7M3 16h7m12 0h7" />
+                    <circle cx="16" cy="16" r="2" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="overlay" id="overlay">
+              <section class="screen-card" id="lobbyScreen" aria-label="旧版设置" hidden>
+                <div class="intro">
+                  <div class="eyebrow">本地与联机快速对战</div>
+                  <h2>进入<br /><em>BOJI</em></h2>
+                  <p>在狭窄的迷宫中驾驶坦克对战。<br />利用地形，坚持到最后。</p>
+                </div>
+                <div class="lobby-options">
+                  <label class="field-label">选择玩法</label>
+                  <div class="segmented" id="modeOptions" role="group" aria-label="游戏模式">
+                    <button class="selected" data-mode="solo" type="button" aria-pressed="true">
+                      单人对战机器人</button
+                    ><button data-mode="duel" type="button" aria-pressed="false">本地双人</button
+                    ><button data-mode="online" type="button" aria-pressed="false">联机</button>
+                  </div>
+                  <label class="field-label" id="difficultyLabel">机器人难度</label>
+                  <div class="segmented" id="difficultyOptions" role="group" aria-label="机器人难度">
+                    <button data-difficulty="dumb" type="button" aria-pressed="false">轻松</button
+                    ><button data-difficulty="easy" type="button" aria-pressed="false">简单</button
+                    ><button data-difficulty="normal" class="selected" type="button" aria-pressed="true">
+                      普通</button
+                    ><button data-difficulty="hard" type="button" aria-pressed="false">凶猛</button>
+                  </div>
+                </div>
+                <button class="primary" id="playBtn" type="button">
+                  <span>出击</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+                </button>
+                <div class="small-note" id="lobbyNote">先赢 5 回合获胜，每回合更换迷宫</div>
+              </section>
+
+              <section id="onlineScreen" hidden></section>
+              <section class="screen-card" id="onlineMenuScreen" aria-label="联机对战菜单" hidden>
+                <div class="online-menu-intro">
+                  <div class="eyebrow" id="onlineMenuEyebrow">联机对战</div>
+                  <h2 class="compact-title">联机<br /><em>对战进行中</em></h2>
+                  <p id="onlineMenuMessage">打开菜单时对战仍在进行，坦克仍会受到攻击。</p>
+                  <section id="hostControls" class="host-controls" aria-label="房主管理选项" hidden>
+                    <div class="callsign-label">房主管理</div>
+                    <div id="menuKickRoster" class="net-roster"></div>
+                  </section>
+                </div>
+                <div class="online-menu-actions">
+                  <form class="callsign-editor" id="menuCallsignForm" aria-label="游戏昵称">
+                    <label class="callsign-label" for="menuCallsign">游戏昵称</label>
+                    <div class="callsign-row account-key-row">
+                      <input
+                        class="net-input"
+                        id="menuCallsign"
+                        name="callsign"
+                        readonly
+                        maxlength="32"
+                        placeholder="请登录账号"
+                        autocomplete="nickname"
+                        autocapitalize="words"
+                        spellcheck="false"
+                        aria-describedby="menuCallsignStatus" /><button
+                        class="secondary callsign-account-button"
+                        type="button"
+                        data-account-seat="0">
+                        账号
+                      </button>
+                    </div>
+                    <p
+                      class="callsign-status"
+                      id="menuCallsignStatus"
+                      role="status"
+                      aria-live="polite"
+                      hidden></p>
+                  </form>
+                  <form
+                    class="callsign-editor secondary-callsign"
+                    id="menuP2CallsignForm"
+                    data-pilot="secondary"
+                    aria-label="更改副驾驶游戏昵称"
+                    hidden>
+                    <label class="callsign-label" for="menuP2Callsign">副驾驶游戏昵称</label>
+                    <div class="callsign-row account-key-row">
+                      <input
+                        class="net-input"
+                        id="menuP2Callsign"
+                        name="callsign"
+                        readonly
+                        maxlength="32"
+                        placeholder="副驾驶"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-describedby="menuP2CallsignStatus" /><button
+                        class="secondary callsign-account-button"
+                        type="button"
+                        data-account-seat="1">
+                        账号
+                      </button>
+                    </div>
+                    <p
+                      class="callsign-status"
+                      id="menuP2CallsignStatus"
+                      role="status"
+                      aria-live="polite"
+                      hidden></p>
+                  </form>
+                  <button class="primary back-action" id="onlineReturnBtn" type="button">
+                    <span>返回战场</span><span aria-hidden="true">←</span></button
+                  ><button class="secondary" id="copyInGameBtn" type="button">复制邀请链接</button
+                  ><button class="secondary" data-guest-agent-invite type="button" hidden>
+                    Agent 邀请</button
+                  ><button class="secondary" id="restartLocalBtn" type="button" hidden>重开对战 ↻</button
+                  ><button class="secondary" id="restartWaveBtn" type="button" hidden>重开本波</button
+                  ><button class="secondary" id="returnRoomBtn" type="button">结束对战</button
+                  ><button class="secondary" id="leaveMatchBtn" type="button" hidden>离开对战</button>
+                </div>
+              </section>
+              <section class="screen-card" id="pauseScreen" aria-label="游戏已暂停" hidden>
+                <div class="eyebrow">已暂停</div>
+                <h2 class="compact-title">游戏<br /><em>已暂停</em></h2>
+                <p>对战已暂停，坦克暂时安全。</p>
+                <button class="primary back-action" id="resumeBtn" type="button">
+                  <span>返回战场</span><span aria-hidden="true">←</span></button
+                ><button class="secondary" id="pauseAccountBtn" type="button">账号</button
+                ><button class="secondary" id="quitBtn" type="button">返回房间</button>
+                <p class="control-note" id="pauseInstructions"></p>
+              </section>
+              <section class="screen-card" id="matchScreen" aria-label="对战结果" hidden>
+                <div class="eyebrow">对战结束</div>
+                <h2 class="compact-title" id="matchTitle">胜利</h2>
+                <p id="matchSubtitle"></p>
+                <div id="matchResults"></div>
+                <button class="primary" id="rematchBtn" type="button">
+                  <span>再来一局</span><span aria-hidden="true">↻</span></button
+                ><button class="secondary" id="menuBtn" type="button">更改模式或难度</button>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section class="screen-card network-screen unified-room" id="roomScreen" aria-label="游戏房间" hidden>
+          <div class="net-intro">
+            <div class="eyebrow" id="roomEyebrow">本地房间</div>
+            <h2 class="net-title" id="roomTitle" hidden></h2>
+            <label class="infinity-toggle" id="infinityToggleLabel" hidden>
+              <input
+                type="checkbox"
+                role="switch"
+                id="infinityToggle"
+                aria-describedby="readyHint"
+                checked />
+              <span class="infinity-toggle-track" aria-hidden="true"></span
+              ><strong>公开无限战场</strong>
+            </label>
+          </div>
+          <div class="net-content">
+            <details class="room-disclosure" id="roomPlayers" open>
+              <summary>房间成员 <span id="seatCount">4 / 8</span></summary>
+              <div class="room-disclosure-content">
+                <div class="net-roster" id="roomRoster">
+                  <details class="member-add-card" id="rosterTools" hidden>
+                    <summary aria-label="添加成员"><span aria-hidden="true">+</span></summary>
+                    <div class="roster-tools">
+                      <button class="secondary" id="addLocalBtn" type="button">添加本地 P2</button>
+                      <button class="secondary" id="addBotBtn" type="button">添加机器人</button>
+                      <button class="secondary" id="roomScriptLibrary" type="button" hidden>从脚本库添加</button>
+                    </div>
+                  </details>
+                </div>
+                <p class="local-controls-note" id="localControlsNote" hidden></p>
+              </div>
+            </details>
+            <dialog class="feature-dialog" id="roomSettings" aria-labelledby="roomSettingsTitle">
+              <header class="feature-header">
+                <h2 id="roomSettingsTitle">房间设置</h2>
+                <button type="button" class="dialog-close" data-close-dialog="roomSettings" aria-label="关闭房间设置" autofocus>×</button>
+              </header>
+              <div class="feature-body room-disclosure-content">
+                <label class="field-label" id="roomNameLabel" for="localRoomName">房间名称或代码</label>
+                <input
+                  class="net-input"
+                  id="localRoomName"
+                  placeholder="房间名称"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="房间名称" />
+                <div class="room-code" id="roomCodeDisplay" hidden></div>
+                <form class="room-code-editor" id="roomCodeEditor" hidden>
+                  <input
+                    class="net-input"
+                    id="onlineRoomCode"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="联机房间名称或代码" />
+                </form>
+                <p class="mode-help" id="publicRoomSettingsNote" hidden>
+                  此房间使用公开无限战场规则，仍可命名并分享联机。
+                </p>
+                <button class="secondary" id="copyInviteBtn" type="button">
+                  <span>分享联机房间</span><span aria-hidden="true">↗</span>
+                </button>
+                <div class="room-rules">
+                  最多 8 辆坦克，先赢 5 回合获胜<br /><span>队友共享胜场，友军火力无伤害。</span>
+                </div>
+              </div>
+            </dialog>
+          </div>
+          <div class="room-start-bar">
+            <label class="check-label" id="roomAutoStartLabel" title="全员就绪后自动开始" hidden>
+              <input type="checkbox" role="switch" id="roomAutoStart" />自动开局
+            </label>
+            <div class="room-footer-tools">
+              <button class="secondary boji-action" data-guest-agent-invite type="button" hidden>
+                Agent 邀请 <span aria-hidden="true">↗</span>
+              </button>
+              <button class="primary boji-action boji-primary" id="toggleSpectateBtn" type="button" aria-describedby="roomRoleHelp" hidden>
+                返回参赛席
+              </button>
+              <button class="primary boji-action boji-primary" id="startRoomBtn" type="button" aria-describedby="readyHint">
+                <span>开始</span><span aria-hidden="true">→</span>
+              </button>
+              <button
+                class="primary ready-button boji-action boji-primary"
+                id="readyBtn"
+                type="button"
+                aria-pressed="false"
+                aria-describedby="readyHint"
+                hidden>
+                <span>准备</span><span class="ready-mark" aria-hidden="true">✓</span>
+              </button>
+              <div class="room-footer-management">
+                <button class="boji-action room-action" id="endInfinityBtn" type="button" hidden>
+                  结束无限对战
+                </button>
+                <button class="boji-action room-action" id="unshareRoomBtn" type="button" hidden>
+                  解散房间
+                </button>
+                <button class="boji-action room-action" id="leaveRoomBtn" type="button" hidden>
+                  离开房间
+                </button>
+              </div>
+            </div>
+            <div class="small-note" id="readyHint">机器人对战，准备好即可开始</div>
+            <p class="net-status" id="roomStatus" role="status">
+              登录账号后可以本地对战，也可以分享房间邀请好友联机。
+            </p>
+          </div>
+        </section>
+        <aside class="sidebar" id="gameSidebar" aria-label="排行榜和游戏指南">
+          <section class="panel room-standing-panel" id="roomStandings" aria-labelledby="roomStandingTitle" hidden>
+            <div class="panel-title"><span id="roomStandingTitle">本房战绩</span></div>
+            <p class="room-standing-empty" id="roomStandingEmpty">首个结果结算后会显示在这里，游客也参与排名。</p>
+            <table class="room-standing-table" aria-labelledby="roomStandingTitle" hidden>
+              <thead><tr><th scope="col">名次</th><th scope="col">参赛者</th><th scope="col">胜 / 负 / 平</th><th scope="col">击毁 / 阵亡</th></tr></thead>
+              <tbody id="roomStandingRows"></tbody>
+            </table>
+            <nav class="room-standing-pages" id="roomStandingPages" aria-label="本房战绩分页" hidden>
+              <button type="button" class="boji-small-button" id="roomStandingBack">上一页</button>
+              <span id="roomStandingPage" role="status"></span>
+              <button type="button" class="boji-small-button" id="roomStandingMore">下一页</button>
+            </nav>
+          </section>
+          <section class="panel fixed-maze-panel">
+            <div class="panel-title"><span>本局比分</span><span class="target">先赢 5 回合</span></div>
+            <div class="roster" id="roster"></div>
+          </section>
+          <section class="panel" data-sidebar-guide>
+            <div class="panel-title">战地手册</div>
+            <div class="manual" id="manualContent"></div>
+          </section>
+          <section class="panel" data-sidebar-guide>
+            <div class="panel-title">拾取强化道具 <span class="target">10 种强化道具</span></div>
+            <div class="power-list">
+              <div class="power-row">
+                <div class="power-symbol" style="color: #ffad70">
+                  <canvas data-power-icon="cannon" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">加农炮<span>可穿墙，炮弹尺寸和速度均为普通炮弹的 4 倍。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #cce4ff">
+                  <canvas data-power-icon="ghost" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">穿墙<span>坦克可穿过墙壁，可与高速叠加。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #f9ed75">
+                  <canvas data-power-icon="starman" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">
+                  无敌星<span>稀有道具。4–8 秒内坦克无敌，可穿墙并撞毁敌方坦克，开火无冷却。普通弹仍限 5 枚在场，特殊武器弹药无限。</span>
+                </div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #f57cff">
+                  <canvas data-power-icon="laser" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">激光<span>瞬发且可反弹，虚线显示远距离弹道。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #ff83bd">
+                  <canvas data-power-icon="homing" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">追踪导弹<span>自动追踪目标，可反弹。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #ffc46b">
+                  <canvas data-power-icon="grenade" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">
+                  手雷<span
+                    >自动追踪对手。撞上坦克、再次按下开火键或经过 10
+                    秒时引爆。引爆后松开开火键，即可再次射击。</span
+                  >
+                </div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #75f0cb">
+                  <canvas data-power-icon="speed" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">高速<span>最多叠加 5 层，每层提高 65% 移速。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #d2f65a">
+                  <canvas data-power-icon="rapid" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">机枪<span>发射高速小口径子弹，累计可开火 3 秒。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #c5a2ff">
+                  <canvas data-power-icon="scatter" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">霰弹枪<span>快速发射可反弹的散弹。</span></div>
+              </div>
+              <div class="power-row">
+                <div class="power-symbol" style="color: #73cee4">
+                  <canvas data-power-icon="shield" aria-hidden="true" width="26" height="26"></canvas>
+                </div>
+                <div class="power-info">护盾<span>最多叠加 5 层防护。</span></div>
+              </div>
+              <p class="power-note">
+                按开火键使用武器。机枪累计可开火 3 秒。拾取高速立即生效，最多叠加 5
+                层，并可与武器同时使用。墙壁会挡住爆炸。
+              </p>
+            </div>
+          </section>
+          <section class="panel log-panel">
+            <div class="panel-title">战斗记录</div>
+            <div class="log" id="combatLog"></div>
+          </section>
+        </aside>
+      </main>
+      <footer class="footer">
+        <span>瞄准，开火，来场快速对战。</span><span id="recordLabel">本设备胜场 0</span>
+      </footer>
+    </div>
+    <dialog id="accountDialog" class="feature-dialog account-dialog" aria-labelledby="accountTitle">
+      <header class="feature-header">
+        <h2 id="accountTitle">我的账号</h2>
+        <button
+          type="button"
+          class="dialog-close"
+          data-close-dialog="accountDialog"
+          aria-label="关闭账号窗口">
+          ×
+        </button>
+      </header>
+      <div class="feature-body">
+        <div id="hostLoginHelp" hidden>
+          <p>本服由房主开房。游客可使用房主的邀请链接或口令直接参赛。</p>
+          <a href="#guest" id="hostGuestPlay">游客入房</a>
+        </div>
+        <form id="hostLoginForm" hidden>
+          <label class="feature-label"
+            >房主密钥<input
+              id="hostLoginKey"
+              class="net-input"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              required
+          /></label>
+          <button id="hostLoginBtn" type="submit" class="primary">登录房主账号</button>
+        </form>
+        <form id="emailLoginForm">
+          <label class="feature-label"
+            >邮箱<input id="loginEmail" class="net-input" type="email" autocomplete="email" required
+          /></label>
+          <button id="emailCodeBtn" type="submit" class="secondary">发送验证码</button>
+        </form>
+        <form id="verifyLoginForm" hidden>
+          <label class="feature-label"
+            >6 位邮箱验证码<input
+              id="loginCode"
+              class="net-input"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              required
+          /></label>
+          <button type="submit" class="primary">验证并登录</button>
+        </form>
+        <section id="platformProfile" hidden>
+          <p id="platformIdentity" class="platform-identity"></p>
+          <form id="profileNameForm">
+            <label class="feature-label"
+              >游戏昵称<input
+                id="profileName"
+                class="net-input"
+                maxlength="32"
+                autocomplete="nickname"
+                required
+            /></label>
+            <button class="secondary" type="submit">保存游戏昵称</button>
+          </form>
+          <p class="mode-help" id="platformOffline"></p>
+          <button class="secondary" id="platformLogout" type="button">退出此账号</button>
+          <a id="platformDelete" href="/account/delete">永久删除账号</a>
+          <details id="ownerAgent" class="room-disclosure">
+            <summary>我的 Agent</summary>
+            <div class="room-disclosure-content">
+              <p id="agentIdentity"></p>
+              <label class="feature-label"
+                >远程客户端名称（可选）<input
+                  id="agentRemoteLabel"
+                  class="net-input"
+                  maxlength="64"
+                  autocomplete="off"
+                  placeholder="例如 Codex"
+              /></label>
+              <button id="agentRemoteBtn" class="primary" type="button">授权远程 Agent</button>
+              <p class="mode-help">
+                把指令私发给自己的 Agent
+                即可免安装入房。脚本托管在服务器，准备后可以断开。以正式身份参赛的战绩单独计榜。
+              </p>
+              <details id="agentManualSetup">
+                <summary>手动配置远程 MCP</summary>
+                <p class="mode-help">在客户端选择 Streamable HTTP，填入连接地址和 Bearer 密钥。</p>
+                <p id="agentRemoteAddress" class="platform-identity"></p>
+                <button id="agentRemoteKeyBtn" class="secondary" type="button">复制远程连接密钥</button>
+              </details>
+              <form id="agentNicknameForm" hidden>
+                <label class="feature-label"
+                  >Agent 昵称<input
+                    id="agentNickname"
+                    class="net-input"
+                    maxlength="32"
+                    autocomplete="off"
+                    required
+                /></label>
+                <button class="secondary" type="submit">保存昵称</button>
+              </form>
+              <details id="agentLocalSetup">
+                <summary>本地实时驾驶（可选）</summary>
+                <div class="room-disclosure-content">
+                  <p class="mode-help">
+                    远程连接可上传脚本，也可逐次观察、操控。要持续接收战场更新，可以为 Agent 安装本地组件。
+                    <a href="/agent/setup" target="_blank" rel="noopener noreferrer">本地组件接入指南</a>
+                  </p>
+                  <button id="agentOnboardBtn" class="secondary" type="button" hidden>
+                    复制本地接入指令
+                  </button>
+                  <button id="agentCodeBtn" class="secondary" type="button" hidden>生成一次性注册码</button>
+                  <form id="agentKeyForm" hidden>
+                    <label class="feature-label"
+                      >本地客户端名称<input id="agentKeyLabel" class="net-input" maxlength="80" required
+                    /></label>
+                    <button class="secondary" type="submit">签发登录 Key</button>
+                  </form>
+                </div>
+              </details>
+              <label id="agentSecretRow" class="feature-label" hidden
+                ><span id="agentSecretLabel"></span>
+                <textarea
+                  id="agentSecret"
+                  class="net-input"
+                  rows="3"
+                  readonly
+                  autocomplete="off"
+                  spellcheck="false"></textarea>
+              </label>
+              <ul id="agentKeys" class="platform-keys"></ul>
+            </div>
+          </details>
+        </section>
+        <p id="platformNotice" class="feature-notice" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+    <dialog id="joinDialog" class="join-dialog" aria-labelledby="joinTitle">
+      <div class="eyebrow">加入</div>
+      <h2 id="joinTitle">查找房间</h2>
+      <label class="field-label" for="pilotName">游戏昵称</label
+      ><input
+        class="net-input"
+        id="pilotName"
+        readonly
+        aria-describedby="pilotNameStatus"
+        maxlength="32"
+        placeholder="请登录账号"
+        autocomplete="nickname" />
+      <button class="secondary" type="button" data-account-seat="0">账号</button>
+      <p class="callsign-status" id="pilotNameStatus" role="status" aria-live="polite" hidden></p>
+      <label class="field-label" id="joinCodeLabel" for="joinCode">房间名称或代码</label>
+      <input
+        class="net-input"
+        id="joinCode"
+        placeholder="周五坦克局 💥"
+        spellcheck="false"
+        autocomplete="off" />
+      <div id="guestRoomInviteField" hidden>
+        <label class="field-label" for="guestRoomInvite">房主邀请链接或口令</label>
+        <input class="net-input" id="guestRoomInvite" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="join-dialog-actions">
+        <button class="primary" id="joinRoomBtn" type="button">
+          <span>加入</span><span aria-hidden="true">→</span>
+        </button>
+        <button class="primary" id="homeGuestJoinBtn" type="button" hidden>游客加入</button>
+        <button class="secondary" id="homeJoinLoginBtn" type="button" hidden>登录</button>
+      </div>
+      <p class="net-status" id="netStatus" role="status">
+        如果房间不存在，将创建房间，由加入的玩家担任房主。
+      </p>
+      <button class="secondary back-action" id="onlineBackBtn" type="button">
+        <span id="onlineBackLabel">返回房间</span><span aria-hidden="true">←</span>
+      </button>
+    </dialog>
+    <dialog
+      id="kickDialog"
+      class="kick-dialog"
+      aria-labelledby="kickTitle"
+      aria-describedby="kickDescription kickNotice">
+      <div class="eyebrow">房主管理</div>
+      <h2 id="kickTitle">移除此玩家？</h2>
+      <p id="kickDescription"></p>
+      <p id="kickNotice" class="kick-notice">
+        移除后，该玩家的坦克会离场，自动重连会停止。玩家之后仍可重新加入。
+      </p>
+      <div class="kick-actions">
+        <button id="cancelKickBtn" class="secondary" type="button" autofocus>取消</button
+        ><button id="confirmKickBtn" class="kick-confirm" type="button">移除玩家</button>
+      </div>
+    </dialog>
+    <dialog id="sidebarDialog" class="feature-dialog sidebar-dialog" aria-labelledby="sidebarTitle">
+      <header class="feature-header">
+        <h2 id="sidebarTitle">排行榜</h2>
+        <button
+          class="dialog-close"
+          id="sidebarCloseBtn"
+          data-close-dialog="sidebarDialog"
+          type="button"
+          aria-label="关闭弹窗"
+          autofocus>
+          ×
+        </button>
+      </header>
+      <div class="feature-body" id="sidebarDetails"></div>
+    </dialog>
+    <dialog
+      id="inviteDialog"
+      class="feature-dialog invite-dialog"
+      aria-labelledby="inviteTitle"
+      aria-describedby="inviteInstructions">
+      <header class="feature-header">
+        <h2 id="inviteTitle">分享此房间</h2>
+        <button class="dialog-close" data-close-dialog="inviteDialog" type="button" aria-label="关闭邀请窗口">
+          ×
+        </button>
+      </header>
+      <div class="feature-body">
+        <p id="inviteInstructions"></p>
+        <textarea
+          class="net-input invite-fallback"
+          id="inviteFallback"
+          aria-label="可复制的邀请"
+          rows="4"
+          readonly
+          autofocus></textarea>
+      </div>
+    </dialog>
+    <dialog class="spectator-dialog" id="waitingAgentsDialog" aria-labelledby="waitingAgentsTitle">
+      <div class="dialog-heading">
+        <h2 id="waitingAgentsTitle">下场备战</h2>
+        <form method="dialog"><button type="submit" class="secondary">关闭</button></form>
+      </div>
+      <p>当前对战结束后，已准备的 Agent 会在有空位时自动入席。</p>
+      <div id="waitingAgentsList" class="spectator-list"></div>
+    </dialog>
+    <dialog class="feature-dialog" id="scriptLibrary" aria-labelledby="scriptLibraryTitle">
+      <header class="feature-header">
+        <h2 id="scriptLibraryTitle">脚本详情</h2>
+        <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭">×</button></form>
+      </header>
+      <div class="feature-body script-library-body">
+        <form id="libraryDetail" hidden>
+          <label>参赛昵称 <input class="net-input" id="libraryName" required></label>
+          <a id="libraryStanding" target="_blank" rel="noopener noreferrer">查看公开战绩与排名 ↗</a>
+          <div id="libraryModels"></div>
+          <label>CEL 源码 <textarea class="net-input" id="librarySource" rows="7" readonly></textarea></label>
+          <label><input id="libraryDisabled" type="checkbox"> 停用脚本</label>
+          <div class="script-library-actions">
+            <button type="submit" class="secondary" id="librarySave">保存</button>
+            <button type="button" class="primary" id="libraryAdd" hidden>加入当前房间</button>
+          </div>
+        </form>
+        <p id="libraryStatus" role="status"></p>
+      </div>
+    </dialog>
+    <dialog class="feature-dialog" id="agentPrepDialog" aria-labelledby="agentPrepTitle">
+      <header class="feature-header">
+        <h2 id="agentPrepTitle">复制 Agent 准备指令</h2>
+        <button type="button" class="dialog-close" data-close-dialog="agentPrepDialog" aria-label="关闭">×</button>
+      </header>
+      <div class="feature-body">
+        <textarea class="net-input" id="agentPrepPrompt" aria-label="Agent 准备指令" rows="8" readonly></textarea>
+      </div>
+    </dialog>
+    <dialog
+      id="guestInviteDialog"
+      class="feature-dialog invite-dialog"
+      aria-labelledby="guestInviteTitle"
+      aria-describedby="guestInviteInstructions">
+      <header class="feature-header">
+        <h2 id="guestInviteTitle">房间邀请</h2>
+        <button
+          class="dialog-close"
+          data-close-dialog="guestInviteDialog"
+          type="button"
+          aria-label="关闭直播邀请">
+          ×
+        </button>
+      </header>
+      <div class="feature-body">
+        <p id="guestInviteInstructions"></p>
+        <textarea
+          id="guestInvitePrompt"
+          class="net-input invite-fallback"
+          aria-label="Agent 直播邀请指令"
+          rows="5"
+          readonly
+          spellcheck="false"
+          hidden></textarea>
+        <input class="net-input" id="guestPlayerLink" aria-label="房间邀请链接" readonly hidden />
+        <p class="feature-notice" id="guestInviteNotice" role="status"></p>
+      </div>
+      <footer class="feature-footer">
+        <button class="primary" id="copyGuestPlayerLink" type="button">复制邀请链接</button>
+        <button class="secondary" id="copyGuestInviteBtn" type="button">复制邀请指令</button>
+        <button class="secondary" id="revokeGuestInviteBtn" type="button" hidden>撤销邀请</button>
+      </footer>
+    </dialog>
+    <dialog id="introTourDialog" class="feature-dialog intro-tour" aria-labelledby="introTourTitle">
+      <header class="feature-header">
+        <div>
+          <div id="introTourStep" class="eyebrow">快速入门，1/4</div>
+          <h2 id="introTourTitle" tabindex="-1" aria-describedby="introTourStep">移动与瞄准</h2>
+        </div>
+      </header>
+      <div class="feature-body">
+        <div id="introTourLessons" class="intro-lessons">
+          <div class="intro-control-groups" data-intro-page="0">
+            <section id="introTourTouch" aria-labelledby="introTourTouchTitle">
+              <h3 id="introTourTouchTitle">触控</h3>
+              <dl>
+                <dt>移动</dt>
+                <dd>拖动左侧摇杆移动并瞄准。</dd>
+                <dt>瞄准</dt>
+                <dd>触碰坦克附近，可原地瞄准。</dd>
+              </dl>
+            </section>
+            <section id="introTourKeyboard" aria-labelledby="introTourKeyboardTitle">
+              <h3 id="introTourKeyboardTitle">键盘</h3>
+              <dl>
+                <dt>移动</dt>
+                <dd id="introTourMoveKeys" class="intro-movement-keys"></dd>
+              </dl>
+            </section>
+            <section id="introTourDesktop" aria-labelledby="introTourMouseTitle">
+              <h3 id="introTourMouseTitle">鼠标</h3>
+              <dl>
+                <dt>瞄准</dt>
+                <dd id="introTourMouseAim">
+                  <span id="introTourMouseAimKey" class="control-keycaps"></span>
+                  在迷宫上移动鼠标可独立瞄准炮塔，同时用键盘移动和转向。
+                </dd>
+              </dl>
+            </section>
+          </div>
+          <div class="intro-control-groups" data-intro-page="1" hidden>
+            <section id="introTourTouchFire" aria-labelledby="introTourTouchFireTitle">
+              <h3 id="introTourTouchFireTitle">触控</h3>
+              <dl>
+                <dt>开火</dt>
+                <dd>
+                  轻点开火可射击，按住可连续开火。点按按钮边缘或拖动按钮可边瞄准边开火，同时仍可用摇杆移动。
+                </dd>
+              </dl>
+            </section>
+            <section id="introTourKeyboardFire" aria-labelledby="introTourKeyboardFireTitle">
+              <h3 id="introTourKeyboardFireTitle">键盘</h3>
+              <dl>
+                <dt>开火</dt>
+                <dd id="introTourFireKeys"></dd>
+              </dl>
+              <p class="intro-fire-tip">按住任一开火键可连续射击。</p>
+            </section>
+            <section id="introTourMouseFireHelp" aria-labelledby="introTourMouseFireTitle">
+              <h3 id="introTourMouseFireTitle">鼠标</h3>
+              <dl>
+                <dt>开火</dt>
+                <dd id="introTourMouseFire">
+                  <span id="introTourMouseFireKey" class="control-keycaps"></span>
+                  点击鼠标左键开火，按住可连续射击。
+                </dd>
+              </dl>
+            </section>
+          </div>
+          <div data-intro-page="2" hidden>
+            <p id="introTourScoreInstructions">击毁静止坦克得 1 分。</p>
+          </div>
+        </div>
+        <div id="introTourPractice" class="intro-practice" hidden>
+          <div class="intro-practice-score-row">
+            <div
+              id="introTourScorePanel"
+              class="intro-practice-score infinite-score-value"
+              role="status"
+              hidden>
+              得分 <strong id="introTourScore">0</strong>
+            </div>
+          </div>
+          <div class="intro-practice-field">
+            <div class="intro-practice-arena">
+              <canvas
+                id="introTourCanvas"
+                tabindex="0"
+                aria-label="练习迷宫"
+                aria-describedby="introTourPracticeStatus"></canvas>
+            </div>
+            <div id="introTourTouchControls" class="intro-touch-controls" aria-label="触控操作" hidden>
+              <div id="introTourStick" class="stick-zone" role="group" aria-label="拖动摇杆移动">
+                <div id="introTourStickBase" class="stick-base">
+                  <div id="introTourStickKnob" class="stick-knob"></div>
+                </div>
+              </div>
+              <div class="fire-zone">
+                <button id="introTourFireButton" class="fire-button" type="button" aria-label="开火" hidden>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="8" />
+                    <path d="M16 3v7m0 12v7M3 16h7m12 0h7" />
+                    <circle cx="16" cy="16" r="2" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="introTourPracticeStatus" role="status"></p>
+        </div>
+        <div data-intro-page="3" hidden>
+          <p>最后存活的坦克或队伍赢得淘汰赛回合。</p>
+          <p>在大厅<strong>创建房间</strong>，添加机器人或邀请好友。所有参战玩家准备好后，由房主点击<strong>开始</strong>。</p>
+          <details id="introTourMazeTips">
+            <summary>迷宫与强化道具</summary>
+            <p>利用墙壁反弹射击或寻找掩护。小心反弹回来的炮弹和自己的手雷爆炸。</p>
+            <p>驶过发光的强化道具即可拾取。</p>
+            <ul>
+              <li><strong>激光</strong>，瞬发可反弹的光束，虚线显示弹道。</li>
+              <li><strong>手雷</strong>，自动追踪目标。撞上坦克、再次按下开火键或经过 10 秒时引爆。</li>
+              <li><strong>无敌星</strong>，4–8 秒内坦克无敌，可穿墙并撞毁敌方坦克，开火无冷却。普通弹仍限 5 枚在场，特殊武器弹药无限。</li>
+            </ul>
+            <p>可在侧栏查看所有强化道具。</p>
+          </details>
+        </div>
+      </div>
+      <footer class="feature-footer intro-tour-actions">
+        <button id="introTourSkip" class="secondary" type="button">跳过教程</button>
+        <button id="introTourBack" class="secondary" type="button" disabled>上一步</button>
+        <button id="introTourNext" class="primary" type="button" disabled>下一步</button>
+      </footer>
+    </dialog>
+    <dialog
+      id="infiniteArena"
+      class="feature-dialog infinite-arena"
+      aria-labelledby="infiniteArenaTitle"
+      aria-describedby="infiniteControlsHint">
+      <div id="infiniteHeader" class="infinite-header"></div>
+      <div id="infiniteStatusbar" class="arena-bar infinite-statusbar">
+        <div class="arena-title">
+          <span class="status-dot"></span>
+          <h2 id="infiniteArenaTitle">无限模式</h2>
+          <span
+            id="infiniteOnlineCount"
+            class="infinite-online-count"
+            title="此战场中的玩家坦克"
+            hidden></span>
+        </div>
+        <div class="bar-right">
+          <div
+            id="infiniteKills"
+            class="infinite-personal-scores"
+            title="每击毁一辆坦克得 1 分，每被击毁扣 1 分。"></div>
+          <button
+            id="infiniteScoreboardBtn"
+            class="infinite-scoreboard-toggle"
+            type="button"
+            aria-controls="infiniteLeaderboardPanel"
+            aria-expanded="false">
+            排行榜
+          </button>
+        </div>
+      </div>
+      <div class="infinite-stage">
+        <div
+          id="godlikeSpawnNotice"
+          class="godlike-spawn-notice"
+          role="status"
+          aria-live="polite"
+          hidden></div>
+        <canvas id="infiniteCanvas" tabindex="0" aria-label="无限坦克迷宫"
+          >浏览器需要支持 HTML Canvas 才能运行游戏。</canvas
+        >
+        <button class="secondary" id="infiniteRetry" type="button" hidden>重试</button>
+        <div class="death-notices" role="status">
+          <span class="toast death-notice" id="infiniteDeathNotice1" hidden></span>
+          <span class="toast death-notice" id="infiniteDeathNotice2" hidden></span>
+        </div>
+        <details class="infinite-leaderboard" id="infiniteLeaderboardPanel">
+          <summary id="infiniteLeaderboardTitle">排行榜</summary>
+          <ol id="infiniteTeamScores" aria-label="队伍比分" hidden></ol>
+          <ol id="infiniteLeaderboard"></ol>
+          <p>每击毁一辆坦克得 1 分，每被击毁扣 1 分</p>
+        </details>
+        <div class="infinite-touch-controls" aria-label="触控操作">
+          <div class="stick-zone" id="infiniteStick" role="group" aria-label="拖动来移动和瞄准">
+            <div class="stick-base" id="infiniteStickBase">
+              <div class="stick-knob" id="infiniteKnob"></div>
+            </div>
+          </div>
+          <div class="fire-zone">
+            <button class="fire-button" id="infiniteFire" type="button" aria-label="按住开火">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="8" />
+                <path d="M16 3v7m0 12v7M3 16h7m12 0h7" />
+                <circle cx="16" cy="16" r="2" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <footer class="infinite-underbar">
+        <div class="local-loadouts infinite-loadouts" id="infiniteLoadouts"></div>
+        <div class="infinite-readout">
+          <p id="infiniteStatus" role="status" hidden></p>
+          <p id="infiniteControlsHint" class="bar-hint"></p>
+        </div>
+      </footer>
+      <dialog
+        id="infinitePauseMenu"
+        class="overlay infinite-pause-menu"
+        aria-labelledby="infinitePauseTitle"
+        aria-describedby="infinitePauseHelp">
+        <div class="infinite-pause-layout">
+          <div class="screen-card">
+            <div class="online-menu-intro">
+              <div class="eyebrow">
+                <span class="infinite-pause-offline">已暂停</span
+                ><span class="infinite-pause-online">联机对战</span>
+              </div>
+              <h2 id="infinitePauseTitle" class="compact-title">
+                <span class="infinite-pause-offline">暂停<br /><em>开火</em></span
+                ><span class="infinite-pause-online">联机<br /><em>对战进行中</em></span>
+              </h2>
+              <p id="infinitePauseHelp">
+                <span class="infinite-pause-offline">对战已暂停，坦克暂时安全。</span
+                ><span class="infinite-pause-online">对战仍在进行，坦克仍会受到攻击。关闭菜单后可重生。</span>
+              </p>
+            </div>
+            <div class="online-menu-actions">
+              <form
+                class="callsign-editor"
+                id="infiniteCallsignForm"
+                data-arena="infinity"
+                aria-label="游戏昵称">
+                <label class="callsign-label" for="infiniteCallsign">游戏昵称</label>
+                <div class="callsign-row account-key-row">
+                  <input
+                    class="net-input"
+                    id="infiniteCallsign"
+                    name="callsign"
+                    readonly
+                    maxlength="32"
+                    placeholder="请登录账号"
+                    autocomplete="nickname"
+                    autocapitalize="words"
+                    spellcheck="false"
+                    aria-describedby="infiniteCallsignStatus" /><button
+                    class="secondary callsign-account-button"
+                    type="button"
+                    data-account-seat="0">
+                    账号
+                  </button>
+                </div>
+                <p
+                  class="callsign-status"
+                  id="infiniteCallsignStatus"
+                  role="status"
+                  aria-live="polite"
+                  hidden></p>
+              </form>
+              <form
+                class="callsign-editor secondary-callsign"
+                id="infiniteP2CallsignForm"
+                data-arena="infinity"
+                data-pilot="secondary"
+                aria-label="更改副驾驶游戏昵称"
+                hidden>
+                <label class="callsign-label" for="infiniteP2Callsign">副驾驶游戏昵称</label>
+                <div class="callsign-row account-key-row">
+                  <input
+                    class="net-input"
+                    id="infiniteP2Callsign"
+                    name="callsign"
+                    readonly
+                    maxlength="32"
+                    placeholder="副驾驶"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="infiniteP2CallsignStatus" /><button
+                    class="secondary callsign-account-button"
+                    type="button"
+                    data-account-seat="1">
+                    账号
+                  </button>
+                </div>
+                <p
+                  class="callsign-status"
+                  id="infiniteP2CallsignStatus"
+                  role="status"
+                  aria-live="polite"
+                  hidden></p>
+              </form>
+              <button class="primary back-action" id="infiniteResumeBtn" type="button" autofocus>
+                <span class="infinite-pause-offline">返回战场</span
+                ><span class="infinite-pause-online">返回战场</span><span aria-hidden="true">←</span>
+              </button>
+              <button class="secondary" id="infiniteControlsBtn" type="button">操作设置</button>
+
+              <button class="secondary" id="infiniteExit" type="button">退出无限模式</button>
+            </div>
+          </div>
+          <div id="infinitePauseSidebar" class="infinite-pause-sidebar"></div>
+        </div>
+      </dialog>
+      <dialog id="infiniteResult" class="feature-dialog" aria-labelledby="infiniteResultTitle">
+        <header class="feature-header">
+          <div>
+            <div class="eyebrow">无限战场，对战结束</div>
+            <h2 id="infiniteResultTitle"></h2>
+          </div>
+        </header>
+        <div class="feature-body"><p id="infiniteResultScore"></p></div>
+        <footer class="feature-footer">
+          <button class="primary" id="infiniteResultExit" type="button" autofocus>返回房间</button>
+        </footer>
+      </dialog>
+    </dialog>
+    <dialog
+      id="settingsResetDialog"
+      class="feature-dialog settings-reset-dialog"
+      aria-labelledby="settingsResetTitle"
+      aria-describedby="settingsResetStatus">
+      <div class="feature-body">
+        <div class="eyebrow">本设备</div>
+        <h2 id="settingsResetTitle" tabindex="-1">正在重置设置</h2>
+        <p id="settingsResetStatus" role="status" aria-live="polite">正在清除 BOJI 设置和缓存文件。</p>
+      </div>
+      <footer class="feature-footer">
+        <button class="secondary" id="settingsResetRetryBtn" type="button" hidden>重试重置</button
+        ><button class="primary" id="settingsResetReloadBtn" type="button" disabled>重新加载</button>
+      </footer>
+    </dialog>
+    <script src="assets/v0.10.0-dev/netcode.js" defer></script>
+    <script src="assets/v0.10.0-dev/gamepads.js" defer></script>
+    <script src="assets/v0.10.0-dev/callsigns.js" defer></script>
+    <script src="assets/v0.10.0-dev/platform.js" defer></script>
+    <script src="assets/v0.10.0-dev/platform-ui.js" defer></script>
+    <script src="assets/v0.10.0-dev/boji-home.js" defer></script>
+    <script src="assets/v0.10.0-dev/boji-standings.js" defer></script>
+    <script src="assets/v0.10.0-dev/boji-lobby.js" defer></script>
+    <script src="assets/v0.10.0-dev/round-records.js" defer></script>
+    <script src="assets/v0.10.0-dev/room-standings.js" defer></script>
+    <script src="assets/v0.10.0-dev/training.js" defer></script>
+    <script src="assets/v0.10.0-dev/script-library.js" defer></script>
+    <script src="assets/v0.10.0-dev/game.js" defer></script>
+    <script src="assets/v0.10.0-dev/infinite-maze.js" defer></script>
+    <script src="assets/v0.10.0-dev/infinite.js" defer></script>
+    <script src="assets/v0.10.0-dev/showcase-scene.js" defer></script>
+    <script src="assets/v0.10.0-dev/showcase.js" defer></script>
+    <script src="assets/v0.10.0-dev/pwa.js" defer></script>
+  </body>
+</html>

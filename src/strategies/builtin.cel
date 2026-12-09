@@ -1,0 +1,32 @@
+// 固定迷宫内置策略。level 从 0（轻松）到 3（凶猛）。
+cel.bind(me, observation.self,
+cel.bind(enemies, observation.opponents,
+cel.bind(enemy, size(enemies) > 0 ? enemies[steps(size(enemies)).reduce(i, nearest, 0,
+  enemies[i].distance < enemies[nearest].distance ? i : nearest)] : me,
+cel.bind(objective, arena.objective(),
+cel.bind(goal, objective.active ? objective : enemy,
+cel.bind(route, arena.route(goal.x, goal.y),
+cel.bind(retreat, level >= 2 && !objective.active && size(enemies) > 0 && enemy.visible &&
+  (enemy.distance < 67.0 || has(memory.retreat) && memory.retreat && enemy.distance < 101.0),
+cel.bind(speed, level == 0 ? 0.47 : level == 1 ? 0.70 : level == 2 ? 0.84 : 0.96,
+cel.bind(drive, objective.hold || !route.reachable || route.distance < 6.0 ? 0.0
+  : retreat ? -0.72 : route.distance < 24.0 ? 0.26 : speed,
+cel.bind(move, level >= 2 ? arena.avoid(route.dirX, route.dirY, drive) : route,
+cel.bind(shot, arena.aim(enemy.id, level >= 2, level <= 1 ? 0.0 : 1.0),
+cel.bind(throttle, level >= 2 ? move.drive : drive,
+cel.bind(reaction, level == 0 ? 108 : level == 1 ? 42 : level == 2 ? 24 : 15,
+cel.bind(lastShot, has(memory.serial) && memory.serial == int(me.shotSerial) ? memory.lastShot : observation.tick,
+cel.bind(fire, me.grenadeActive ? shot.detonate && (!has(memory.fire) || !memory.fire)
+  : size(enemies) > 0 && enemy.invulnerable < 0.05 && shot.clear && (level > 0 || shot.bodySafe) &&
+    (me.power == "rapid" && level > 0 || observation.tick >= lastShot + reaction),
+  {
+    "stickX": move.dirX * (throttle > 0.0 ? throttle : 1.0),
+    "stickY": move.dirY * (throttle > 0.0 ? throttle : 1.0),
+    "aimOnly": throttle <= 0.0,
+    "reverse": throttle < 0.0,
+    "aimX": level > 0 && shot.clear ? shot.dirX : level == 0 && fire ? shot.bodyX : 0.0,
+    "aimY": level > 0 && shot.clear ? shot.dirY : level == 0 && fire ? shot.bodyY : 0.0,
+    "fire": fire,
+    "memory": {"serial": me.shotSerial, "lastShot": lastShot, "retreat": retreat, "fire": fire}
+  }
+)))))))))))))))
